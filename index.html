@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUSLAN OS 2.0</title>
+<style>
+:root{--bg:#080b14;--panel:#111827;--line:#263248;--text:#e8efff;--muted:#91a0ba;--cyan:#52e0d0;--blue:#728cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b2850 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid var(--line);background:#080b14cc;position:sticky;top:0;backdrop-filter:blur(12px)}
+.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--cyan)}.status{color:var(--cyan);font-size:12px}
+main{max-width:1100px;margin:35px auto;padding:0 18px}.welcome{margin-bottom:24px}.welcome small{color:var(--cyan);letter-spacing:2px}.welcome h1{font-size:clamp(28px,5vw,48px);margin:8px 0}.welcome p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:linear-gradient(145deg,#151f32,#0e1523);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 12px 30px #0003}.card h3{margin:0 0 12px}.metric{font-size:30px;font-weight:800;color:var(--cyan)}.muted{color:var(--muted)}.wide{grid-column:1/-1}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}button{border:1px solid var(--line);background:#172238;color:var(--text);padding:10px 15px;border-radius:10px;cursor:pointer}button.active,button:hover{border-color:var(--cyan);color:var(--cyan)}
+#terminal{background:#05080e;border:1px solid #263248;border-radius:12px;padding:14px;font:14px ui-monospace,monospace;min-height:130px;color:#9af4d7;white-space:pre-wrap}
+input{background:#080d18;color:white;border:1px solid var(--line);border-radius:9px;padding:11px;width:100%;margin:8px 0}
+footer{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">RUSLAN <span>OS</span> <small>2.0</small></div><div class="status">● SYSTEM ONLINE</div></header>
+<main>
+<section class="welcome"><small>PERSONAL CONTROL CENTER</small><h1>Добро пожаловать.</h1><p>Панель управления RUSLAN OS 2.0 — демонстрационный интерфейс.</p></section>
+<nav><button class="active" onclick="show('home',this)">Обзор</button><button onclick="show('users',this)">Пользователи</button><button onclick="show('security',this)">Безопасность</button><button onclick="show('terminal',this)">Терминал</button></nav>
+<section id="home" class="grid">
+<div class="card"><h3>Состояние системы</h3><div class="metric">ONLINE</div><p class="muted">Интерфейс работает</p></div>
+<div class="card"><h3>Версия</h3><div class="metric">2.0</div><p class="muted">RUSLAN OS</p></div>
+<div class="card"><h3>Режим</h3><div class="metric">DEMO</div><p class="muted">Локальная демонстрация</p></div>
+<div class="card wide"><h3>Системное сообщение</h3><p class="muted">Добро пожаловать в RUSLAN OS. Используй меню, чтобы изучить разделы панели.</p></div>
+</section>
+<section id="users" class="grid" hidden><div class="card wide"><h3>Пользователи</h3><p>Администратор — Ruslan</p><p class="muted">Это демонстрационная запись. Реальных аккаунтов здесь нет.</p></div></section>
+<section id="security" class="grid" hidden><div class="card wide"><h3>Безопасность</h3><p>Статус интерфейса: активен.</p><p class="muted">Важно: это статический сайт без сервера и настоящей авторизации. Не вводи сюда реальные пароли и личные данные.</p></div></section>
+<section id="terminal" class="grid" hidden><div class="card wide"><h3>Терминал</h3><div id="terminal">RUSLAN OS [Version 2.0]\nВведите help для списка команд.</div><input id="cmd" placeholder="Введите команду и нажмите Enter" onkeydown="if(event.key==='Enter')runCmd()"><button onclick="runCmd()">Выполнить</button></div></section>
+</main>
+<footer>RUSLAN OS 2.0 · учебный проект</footer>
+<script>
+function show(id,btn){document.querySelectorAll('main section[id]').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function runCmd(){let i=document.getElementById('cmd'),t=document.getElementById('terminal'),c=i.value.trim().toLowerCase();let r={help:'Команды: help, status, version, whoami, clear','status':'System: ONLINE','version':'RUSLAN OS 2.0','whoami':'Ruslan (demo user)'};if(c==='clear')t.textContent='';else t.textContent+='\\n> '+c+'\\n'+(r[c]||'Команда не найдена. Введите help.');i.value=''}
+</script>
+</body></html>
